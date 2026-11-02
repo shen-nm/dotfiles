@@ -72,3 +72,11 @@ window-rule {
         xray false 
     }
 }
+
+// Deadlock
+window-rule {
+    match app-id=r#"^steam_app_427920$"#
+    
+    // Open as an active column without forced sizing constraints
+    open-maximized true
+}

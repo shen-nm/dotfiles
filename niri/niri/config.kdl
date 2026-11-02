@@ -25,4 +25,5 @@ include "cursor.kdl"
 debug {
     // Fixes immediate screenshare stream drops on Chromium/Electron apps
     // force-pipewire-invalid-modifier
+    disable-direct-scanout
 }
