@@ -33,8 +33,8 @@ alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias nixrs='sudo nixos-rebuild switch --flake /etc/nixos#nixos'
 alias nixrt='sudo nixos-rebuild test --flake /etc/nixos#nixos' # Test build without making it default boot
 alias nixcd='cd ~/nixos'                             # Jump straight to your Nix configs
-alias nixfu='nix flake update ~/nixos'               # Update all flake input locks
-alias nixclean='sudo nix-collect-garbage -d'                     # Clean old system generations
+alias nixfu='nix flake update --flake ~/nixos'               # Update all flake input locks
+alias nixclean='sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 && sudo nix-collect-garbage && sudo /run/current-system/bin/switch-to-configuration boot'                     # Clean old system generations
   
 # --- GIT ALIASES ---
 alias gi="git init"
