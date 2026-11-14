@@ -3,8 +3,8 @@
 function M.setup()
   require('base16-colorscheme').setup({
     base00 = '#1a1d23',
-    base01 = '#2b303b',
-    base02 = '#272c35',
+    base01 = '#22272f',
+    base02 = '#2b303b',
     base03 = '#626872',
     base04 = '#afb1b6',
     base05 = '#f2f2f3',
@@ -34,8 +34,8 @@ function M.setup()
   hi('TelescopePromptTitle',    { fg = '#1a1d23',             bg = '#8b9dc1' })
   hi('TelescopePreviewTitle',   { fg = '#1a1d23',             bg = '#8981b1' })
   hi('TelescopeResultsTitle',   { fg = '#1a1d23',             bg = '#a085ad' })
-  hi('TelescopeSelection',      { fg = '#f2f2f3',          bg = '#272c35' })
-  hi('TelescopeSelectionCaret', { fg = '#8b9dc1',             bg = '#272c35' })
+  hi('TelescopeSelection',      { fg = '#f2f2f3',          bg = '#2b303b' })
+  hi('TelescopeSelectionCaret', { fg = '#8b9dc1',             bg = '#2b303b' })
   hi('TelescopeMatching',       { fg = '#8b9dc1',             bold = true })
 
   -- mini.pick
@@ -44,8 +44,8 @@ function M.setup()
   hi('MiniPickPrompt',   { fg = '#f2f2f3',          bg = '#1a1d23' })
   hi('MiniPickPromptPrefix',   { fg = '#8b9dc1',             bg = '#1a1d23' })
   hi('MiniPickBorderText',    { fg = '#1a1d23',             bg = '#8b9dc1' })
-  hi('MiniPickMatchCurrent',      { fg = '#f2f2f3',          bg = '#272c35' })
-  hi('MiniPickPromptCaret', { fg = '#8b9dc1',             bg = '#272c35' })
+  hi('MiniPickMatchCurrent',      { fg = '#f2f2f3',          bg = '#2b303b' })
+  hi('MiniPickPromptCaret', { fg = '#8b9dc1',             bg = '#2b303b' })
   hi('MiniPickMatchRanges',       { fg = '#8b9dc1',             bold = true })
 end
 
