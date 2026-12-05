@@ -27,7 +27,7 @@
             "text": "printf \"\\e[0m%s days\\e[0m\" \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 ))\""
         },
         {
-            "key": "{#34}uptime  {#keys}",
+            "key": "{#36}uptime  {#keys}",
             "type": "uptime"
         },
         {
@@ -35,11 +35,7 @@
             "type": "os"
         },
         {
-            "key": "{#35} kernel  {#keys}",
-            "type": "kernel"
-        },
-        {
-            "key": "{#36}wm      {#keys}",
+            "key": "{#36} wm      {#keys}",
             "type": "wm"
         },
         {
@@ -50,6 +46,10 @@
             "key": "{#33}cpu     {#keys}",
             "type": "cpu",
             "showPeCoreCount": true
+        },
+        {
+            "key": "{#35}gpu     {#keys}",
+            "type": "gpu"
         },
         {
             "key": "{#34}disk    {#keys}",
