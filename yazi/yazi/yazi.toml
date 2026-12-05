@@ -1,6 +1,6 @@
 [opener]
 edit = [
-    { run = '${EDITOR:-micro} %s', block = true, desc = "Edit", for = "unix" },
+    { run = 'kitty -e nvim %s', orphan = true, desc = "Edit in Neovim (Kitty)", for = "unix" }
 ]
 image = [
     { run = 'imv %s', orphan = true, desc = "Open Image", for = "unix" },
