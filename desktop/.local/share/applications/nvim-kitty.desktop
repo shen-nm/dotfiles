@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Neovim (Kitty)
+Comment=Edit text files in Neovim inside Kitty
+Exec=kitty -e nvim %F
+Icon=nvim
+Terminal=false
+Type=Application
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/x-log;text/markdown;application/json;application/x-shellscript;text/x-python;text/x-csrc;text/x-chdr;text/x-tex;text/csv;text/xml;
