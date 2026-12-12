@@ -22,42 +22,41 @@
         },
         {
             "type": "command",
-            "key": "{#33}os age  {#keys}",
-            "keyColor": "magenta",
+            "key": "{#93}os age  {#keys}",
             "text": "printf \"\\e[0m%s days\\e[0m\" \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 ))\""
         },
         {
-            "key": "{#36}uptime  {#keys}",
+            "key": "{#32}uptime  {#keys}",
             "type": "uptime"
         },
         {
-            "key": "{#34}distro  {#keys}",
+            "key": "{#31}distro  {#keys}",
             "type": "os"
         },
         {
-            "key": "{#36} wm      {#keys}",
+            "key": "{#93} wm      {#keys}",
             "type": "wm"
         },
         {
-            "key": "{#36}desktop {#keys}",
+            "key": "{#32}desktop {#keys}",
             "type": "de"
         },
         {
-            "key": "{#33}cpu     {#keys}",
+            "key": "{#31}cpu     {#keys}",
             "type": "cpu",
             "showPeCoreCount": true
         },
         {
-            "key": "{#35}gpu     {#keys}",
+            "key": "{#93}gpu     {#keys}",
             "type": "gpu"
         },
         {
-            "key": "{#34}disk    {#keys}",
+            "key": "{#32}disk    {#keys}",
             "type": "disk",
             "folders": "/"
         },
         {
-            "key": "{#36}memory  {#keys}",
+            "key": "{#31}memory  {#keys}",
             "type": "memory"
         },
         {

@@ -2,15 +2,24 @@ console_title_template = '{{ .Shell }} in {{ .Folder }}'
 version = 3
 final_space = true
 
+# Named ANSI colours: they follow the terminal palette (kitty <- Noctalia),
+# so changing the palette in Noctalia recolours the prompt automatically.
+# To restyle the prompt, change the values here.
+[palette]
+  accent = 'green'          # path, success
+  warm   = 'lightYellow'    # the red-brown (ANSI 11)
+  muted  = 'darkGray'       # git branch
+  error  = 'red'
+
 [secondary_prompt]
   template = '❯❯ '
-  foreground = 'magenta'
+  foreground = 'p:warm'
   background = 'transparent'
 
 [transient_prompt]
   template = '❯ '
   background = 'transparent'
-  foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}magenta{{end}}']
+  foreground_templates = ['{{if gt .Code 0}}p:error{{end}}', '{{if eq .Code 0}}p:accent{{end}}']
 
 [[blocks]]
   type = 'prompt'
@@ -19,7 +28,7 @@ final_space = true
 
   [[blocks.segments]]
     template = '{{ .Path }}'
-    foreground = 'blue'
+    foreground = 'p:accent'
     background = 'transparent'
     type = 'path'
     style = 'plain'
@@ -29,8 +38,8 @@ final_space = true
       style = 'full'
 
   [[blocks.segments]]
-    template = ' {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} <cyan>{{ if gt .Behind 0 }}⇣{{ end }}{{ if gt .Ahead 0 }}⇡{{ end }}</>'
-    foreground = 'p:grey'
+    template = ' {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} <p:warm>{{ if gt .Behind 0 }}⇣{{ end }}{{ if gt .Ahead 0 }}⇡{{ end }}</>'
+    foreground = 'p:muted'
     background = 'transparent'
     type = 'git'
     style = 'plain'
@@ -47,7 +56,7 @@ final_space = true
 
   [[blocks.segments]]
     template = '{{ .FormattedMs }}'
-    foreground = 'yellow'
+    foreground = 'p:warm'
     background = 'transparent'
     type = 'executiontime'
     style = 'plain'
@@ -66,7 +75,7 @@ final_space = true
     background = 'transparent'
     type = 'text'
     style = 'plain'
-    foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}magenta{{end}}']
+    foreground_templates = ['{{if gt .Code 0}}p:error{{end}}', '{{if eq .Code 0}}p:accent{{end}}']
 
     [blocks.segments.properties]
       cache_duration = 'none'
