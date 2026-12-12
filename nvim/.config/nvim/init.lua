@@ -123,7 +123,7 @@ do
     },
   }
 
-  vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+  vim.keymap.set('n', '<leader>xq', vim.diagnostic.setloclist, { desc = 'Diagnostics [Q]uickfix list' })
 
   -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
   -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -147,10 +147,9 @@ do
   vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
   vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
-
+  vim.keymap.set('n', '<leader>q', '<cmd>q<CR>', { desc = '[Q]uit window' }) -- confirm=true already prompts on unsaved changes
   -- [[ CUSTOM BINDS ]]
   vim.keymap.set('n', '<leader>w', '<cmd>w<CR>', { desc = '[W]rite / Save file' })
-  vim.keymap.set('n', '<leader>q', '<cmd>confirm q<CR>', { desc = '[Q]uit window' })
 
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
@@ -844,6 +843,7 @@ do
   ---@param language string
   local function treesitter_try_attach(buf, language)
     -- Check if a parser exists and load it
+    if not vim.api.nvim_buf_is_valid(buf) then return end
     if not vim.treesitter.language.add(language) then return end
     -- Enable syntax highlighting and other treesitter features
     vim.treesitter.start(buf, language)
