@@ -6,10 +6,11 @@ final_space = true
 # so changing the palette in Noctalia recolours the prompt automatically.
 # To restyle the prompt, change the values here.
 [palette]
-  accent = 'green'          # path, success
-  warm   = 'lightYellow'    # the red-brown (ANSI 11)
+  path   = 'lightYellow'    # directory: the red-brown (ANSI 11)
+  accent = 'green'          # prompt arrow when the last command succeeded
+  warm   = 'lightYellow'    # timer, ahead/behind arrows, secondary prompt
   muted  = 'darkGray'       # git branch
-  error  = 'red'
+  error  = 'red'            # prompt arrow after a failed command
 
 [secondary_prompt]
   template = '❯❯ '
@@ -28,7 +29,7 @@ final_space = true
 
   [[blocks.segments]]
     template = '{{ .Path }}'
-    foreground = 'p:accent'
+    foreground = 'p:path'
     background = 'transparent'
     type = 'path'
     style = 'plain'
