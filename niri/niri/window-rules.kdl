@@ -80,3 +80,10 @@ window-rule {
     // Open as an active column without forced sizing constraints
     open-maximized true
 }
+
+// Davinci Resolve not fullscreen on launch
+window-rule {
+    match app-id=r#"^resolve$"#
+    open-maximized true
+    open-fullscreen false
+}
